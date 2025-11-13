@@ -1,0 +1,191 @@
+[meta]
+format_version = "2.0"
+process = "ihp"
+variant = "sg13g2"
+description = "IHP SG13G2"
+target_systems = [
+    "chipflow",
+    "librelane",
+]
+
+[pdk]
+name = "ihp-sg13g2"
+std_cell_library = "sg13g2_stdcell"
+
+[pdk.corners.typ]
+name = "typ_1p20V_25C"
+temperature = 25
+
+[pdk.corners.typ.ground]
+VSS = 0.0
+
+[pdk.corners.typ.power]
+VDD = 1.2
+
+[pdk.corners.fast]
+name = "fast_1p32V_m55C"
+temperature = -55
+
+[pdk.corners.slow]
+name = "slow_1p08V_125C"
+temperature = 125
+
+[pdk.std]
+gds = [
+    "${gds_dir}/sg13g2_stdcell.gds",
+]
+lef = [
+    "${std_dir}/lef/sg13g2_stdcell.lef",
+]
+site = "CoreSite"
+
+[pdk.std.liberty]
+"nom_*" = [
+    "${std_dir}/lib/sg13g2_stdcell_${corner.name}.lib",
+]
+
+[pdk.tech]
+max_fanout = 32
+ir_drop_layer = "Metal1"
+pin_layer = "Metal1"
+max_transition = "0.5"
+
+[pdk.tech.tech_lef]
+"nom_*" = "${pdk_dir}/tech_lef/sg13g2_tech.lef"
+
+[pdk.rcx]
+rules_file = "${pdk_dir}/rcx/rcx_patterns.rules"
+
+[pdk.sram]
+sram_dir = "${pdk_dir}/sram"
+map = "${sram_dir}/ihp_sg13g2_memory.map"
+techmap = "${sram_dir}/ihp_sg13g2_memory.v"
+
+[pdk.sram.liberty]
+lib_dir = "${sram_dir}/lib"
+files = [
+    "${lib_dir}/RM_IHPSG13_1P_64x64_c2_bm_bist_${corner.name}.lib",
+    "${lib_dir}/RM_IHPSG13_1P_256x48_c2_bm_bist_${corner.name}.lib",
+    "${lib_dir}/RM_IHPSG13_1P_256x64_c2_bm_bist_${corner.name}.lib",
+    "${lib_dir}/RM_IHPSG13_1P_512x64_c2_bm_bist_${corner.name}.lib",
+    "${lib_dir}/RM_IHPSG13_1P_1024x64_c2_bm_bist_${corner.name}.lib",
+    "${lib_dir}/RM_IHPSG13_1P_2048x64_c2_bm_bist_${corner.name}.lib",
+]
+
+[pdk.sram.lef]
+lef_dir = "${sram_dir}/lef"
+files = [
+    "${lef_dir}/RM_IHPSG13_1P_64x64_c2_bm_bist.lef",
+    "${lef_dir}/RM_IHPSG13_1P_256x48_c2_bm_bist.lef",
+    "${lef_dir}/RM_IHPSG13_1P_256x64_c2_bm_bist.lef",
+    "${lef_dir}/RM_IHPSG13_1P_512x64_c2_bm_bist.lef",
+    "${lef_dir}/RM_IHPSG13_1P_1024x64_c2_bm_bist.lef",
+    "${lef_dir}/RM_IHPSG13_1P_2048x64_c2_bm_bist.lef",
+]
+
+[pdk.sram.gds]
+gds_dir = "${sram_dir}/gds"
+files = [
+    "${gds_dir}/RM_IHPSG13_1P_64x64_c2_bm_bist.gds",
+    "${gds_dir}/RM_IHPSG13_1P_256x48_c2_bm_bist.gds",
+    "${gds_dir}/RM_IHPSG13_1P_256x64_c2_bm_bist.gds",
+    "${gds_dir}/RM_IHPSG13_1P_512x64_c2_bm_bist.gds",
+    "${gds_dir}/RM_IHPSG13_1P_1024x64_c2_bm_bist.gds",
+    "${gds_dir}/RM_IHPSG13_1P_2048x64_c2_bm_bist.gds",
+]
+
+[pdk.sram.verilog]
+verilog_dir = "${sram_dir}/verilog"
+_files = [
+    "${verilog_dir}/RM_IHPSG13_1P_core_behavioral_bm_bist.v",
+    "${verilog_dir}/RM_IHPSG13_1P_64x64_c2_bm_bist.v",
+    "${verilog_dir}/RM_IHPSG13_1P_256x48_c2_bm_bist.v",
+    "${verilog_dir}/RM_IHPSG13_1P_256x64_c2_bm_bist.v",
+    "${verilog_dir}/RM_IHPSG13_1P_512x64_c2_bm_bist.v",
+    "${verilog_dir}/RM_IHPSG13_1P_1024x64_c2_bm_bist.v",
+    "${verilog_dir}/RM_IHPSG13_1P_2048x64_c2_bm_bist.v",
+]
+
+[pdk.routing]
+min_layer = "Metal2"
+max_layer = "Metal5"
+
+[pdk.power]
+vdd_pin = "VDD"
+vdd_voltage = "1.20"
+gnd_pin = "VSS"
+power_pins = [
+    "VDD",
+]
+ground_pins = [
+    "VSS",
+]
+
+[synth.abc]
+area = 1
+driver_cell = "sg13g2_buf_4"
+load_in_ff = 6.0
+
+[synth.cells]
+fills = [
+    "sg13g2_fill_1",
+    "sg13g2_fill_2",
+    "sg13g2_fill_4",
+    "sg13g2_fill_8",
+]
+dont_use = [
+    "sg13g2_lgcp_1",
+    "sg13g2_sighold",
+    "sg13g2_slgcp_1",
+    "sg13g2_dfrbp_2",
+]
+
+[synth.cells.tiehi]
+name = "sg13g2_tiehi"
+pin = "L_HI"
+
+[synth.cells.tielo]
+name = "sg13g2_tielo"
+pin = "L_LO"
+
+[synth.cells.min_buf]
+name = "sg13g2_buf_1"
+in_pin = "A"
+out_pin = "X"
+
+[synth.map]
+latch = "${plugins.techno_ihp_sg13g2.plugin_dir}/verilog/cells_latch.v"
+clkgate = "${plugins.techno_ihp_sg13g2.plugin_dir}/verilog/cells_clkgate.v"
+
+[pnr]
+min_routing_layer = "Metal2"
+max_routing_layer = "Metal5"
+remove_abc_buffers = true
+match_cell_footprint = true
+fastroute_script = "${scripts_dir}/set_fastroute.tcl"
+
+[pnr.placer]
+site_pad_global = 2
+site_pad_detail = 1
+density = 0.5
+
+[pnr.placer.macro]
+halo = [
+    "40",
+    "40",
+]
+
+[tools.klayout]
+layers_file = "${objects_dir}/klayout/sg13g2.lyp"
+layers_map_file = "${objects_dir}/klayout/sg13g2.map"
+tech_file = "${objects_dir}/klayout/sg13g2.lyt"
+allow_empty = [
+    "RM_IHPSG13_1P_BITKIT_16x2_CORNER",
+    "RM_IHPSG13_1P_BITKIT_16x2_EDGE_TB",
+    "RM_IHPSG13_1P_BITKIT_16x2_LE_con_edge_lr",
+    "RM_IHPSG13_1P_BITKIT_16x2_LE_con_corner",
+    "RM_IHPSG13_1P_BITKIT_16x2_TAP",
+    "RM_IHPSG13_1P_BITKIT_16x2_POWER_ramtap",
+    "RM_IHPSG13_1P_BITKIT_16x2_TAP_LR",
+    "RM_IHPSG13_1P_BITKIT_16x2_LE_con_tap_lr",
+]

@@ -1,0 +1,117 @@
+[meta]
+format_version = "2.0"
+process = "gf130"
+variant = "bcd"
+description = "GF130 BCD"
+target_systems = [
+    "chipflow",
+    "librelane",
+]
+
+[pdk]
+name = "gf130bcd"
+std_cell_library = "gf130bcd_9t"
+
+[pdk.std]
+gds = [
+    "${std_dir}/gds/GF013bcd_sc6_1p5_a0.gds",
+]
+lef = [
+    "${std_dir}/lef/GF013bcd_sc6_1p5_a0_DTI.lef",
+]
+site = "GF013bcd_sc6_1p5_a0_Core_Site"
+
+[pdk.std.liberty]
+"nom_*" = [
+    "${max.file}",
+]
+
+[pdk.tech]
+max_fanout = 20
+max_transition = "1.0"
+
+[pdk.tech.tech_lef]
+"nom_*" = "${pdk_dir}/tech_lef/${metal_stack}/gf130bcd_8M_6Mx_1Ix_1Ox_SM_LB_6t_GF.lef"
+
+[pdk.routing]
+min_layer = "METAL2"
+max_layer = "METAL7"
+
+[pdk.power]
+vdd_pin = "VDD"
+vdd_voltage = "3.30"
+gnd_pin = "VSS"
+power_pins = [
+    "VDD",
+    "VNW",
+]
+ground_pins = [
+    "VSS",
+    "VPW",
+]
+
+[synth.abc]
+area = 1
+driver_cell = "BUF_X4_GF6T_1P5"
+load_in_ff = 0.01343
+
+[synth.cells]
+fills = [
+    "FILLCAP64_GF6T_1P5",
+    "FILL32_GF6T_1P5",
+    "FILL16_GF6T_1P5",
+    "FILL8_GF6T_1P5",
+    "FILL4_GF6T_1P5",
+    "FILL2_GF6T_1P5",
+    "FILL1_GF6T_1P5",
+]
+dont_use = [
+    "OAI211_X8_GF6T_1P5",
+    "XOR2_X2_GF6T_1P5",
+    "OAI221_X2_GF6T_1P5",
+    "OAI21_X6_GF6T_1P5",
+    "OA21_X8_GF6T_1P5",
+    "OAI21B_X8_GF6T_1P5",
+    "OAI21_X8_GF6T_1P5",
+    "OAI22_X8_GF6T_1P5",
+    "AOI21_X8_GF6T_1P5",
+    "AOI21B_X8_GF6T_1P5",
+    "DFFSHQ_X1_GF6T_1P5",
+    "DFFSHQ_X2_GF6T_1P5",
+    "DFFSHQ_X4_GF6T_1P5",
+    "AND2_X6_GF6T_1P5",
+    "AND2_X8_GF6T_1P5",
+]
+
+[synth.cells.tiehi]
+name = "TIEHI_GF6T_1P5"
+
+[synth.cells.tielo]
+name = "TIELO_GF6T_1P5"
+pin = "ZN"
+
+[synth.cells.min_buf]
+name = "DLY4_X1_GF6T_1P5"
+
+[pnr]
+min_routing_layer = "METAL2"
+max_routing_layer = "METAL7"
+
+[pnr.placer]
+density = 0.75
+site_pad_global = 3
+site_pad_detail = 2
+
+[pnr.placer.macro]
+halo = [
+    24.6,
+    24.6,
+]
+
+[tools.klayout]
+layers_file = "${objects_dir}/klayout/gf130.lyp"
+tech_file = "${objects_dir}/klayout/gf130.lyt"
+allow_empty = [
+    "pr_boundary_CDNS_\\d+",
+    "grid_6t_CDNS_\\d+",
+]

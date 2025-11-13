@@ -1,0 +1,80 @@
+[meta]
+format_version = "2.0"
+process = "helvellyn2"
+variant = "base"
+description = "Helvellyn2"
+target_systems = [
+    "chipflow",
+    "librelane",
+]
+
+[pdk]
+name = "helvellyn2"
+std_cell_library = "helvellyn2_stdcell"
+
+[pdk.std]
+lef = [
+    "${std_dir}/lef/lib_std.lef",
+]
+
+[pdk.std.liberty]
+"nom_*" = [
+    "${max.file}",
+]
+
+[pdk.std.gds]
+gds_dir = "${std_dir}/gds"
+
+[pdk.tech]
+max_fanout = 32
+pin_layer = "METAL1"
+max_transition = "0.75"
+
+[pdk.tech.tech_lef]
+"nom_*" = "${pdk_dir}/tech_lef/yod_V2.1.0.beta.2.lef"
+
+[pdk.io]
+io_dir = "${pdk_dir}/lib_io"
+
+[pdk.io.gds]
+gds_dir = "${io_dir}/gds"
+
+[pdk.power]
+vdd_pin = "VDD"
+vdd_voltage = "1.80"
+gnd_pin = "VSS"
+power_pins = [
+    "VDD",
+]
+ground_pins = [
+    "VSS",
+]
+
+[synth.abc]
+area = 1
+driver_cell = "INVx4"
+load_in_ff = 1
+
+[synth.cells]
+fills = [
+    "FILL8",
+    "FILL4",
+    "FILL2",
+    "FILL1",
+]
+dont_use = []
+
+[synth.cells.tiehi]
+name = "TIEHI"
+
+[synth.cells.tielo]
+name = "TIELO"
+
+[synth.cells.min_buf]
+name = "DLYx1"
+
+[pnr]
+
+[tools.klayout]
+layers_file = "${objects_dir}/klayout/helvellyn2.lyp"
+tech_file = "${objects_dir}/klayout/helvellyn2.lyt"

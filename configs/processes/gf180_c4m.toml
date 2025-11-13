@@ -1,0 +1,62 @@
+[meta]
+format_version = "2.0"
+process = "gf180"
+variant = "c4m"
+description = "GF180 C4M"
+target_systems = [
+    "chipflow",
+    "librelane",
+]
+
+[pdk]
+name = "gf180mcuC"
+std_cell_library = "gf180mcu_fd_sc_mcu7t5v0"
+
+[pdk.std.liberty]
+"nom_*" = [
+    "${max.file}",
+]
+
+[pdk.tech]
+max_fanout = 32
+max_transition = "1.5"
+
+[pdk.power]
+vdd_pin = "VDD"
+vdd_voltage = "5.00"
+gnd_pin = "VSS"
+power_pins = [
+    "VDD",
+    "VNW",
+]
+ground_pins = [
+    "VSS",
+    "VPW",
+]
+
+[synth.abc]
+area = 1
+driver_cell = "inv_x4"
+load_in_ff = 1
+
+[synth.cells]
+fills = [
+    "fill_w4",
+    "fill_w2",
+    "fill",
+]
+dont_use = []
+
+[synth.cells.tiehi]
+name = "one_x1"
+pin = "one"
+
+[synth.cells.tielo]
+name = "zero_x1"
+pin = "zero"
+
+[synth.cells.min_buf]
+name = "buf_x1"
+
+[synth.cells.tap]
+distance = "20"

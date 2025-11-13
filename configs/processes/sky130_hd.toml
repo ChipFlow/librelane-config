@@ -1,0 +1,170 @@
+[meta]
+format_version = "2.0"
+process = "sky130"
+variant = "hd"
+description = "Sky130 HD"
+target_systems = [
+    "chipflow",
+    "librelane",
+]
+
+[pdk]
+name = "sky130A"
+std_cell_library = "sky130_fd_sc_hd"
+
+[pdk.std]
+gds = [
+    "${gds_dir}/sky130_fd_sc_hd.gds",
+]
+lef = [
+    "${std_dir}/lef/sky130_fd_sc_hd_merged.lef",
+]
+site = "unithd"
+
+[pdk.std.liberty]
+"nom_*" = [
+    "${std_dir}/lib/sky130_fd_sc_hd__tt_025C_1v80.lib",
+]
+
+[pdk.tech]
+max_fanout = 32
+ir_drop_layer = "met1"
+max_transition = "0.75"
+
+[pdk.tech.tech_lef]
+"nom_*" = "${pdk_dir}/tech_lef/sky130_fd_sc_hd.tlef"
+
+[pdk.rcx]
+rules_file = "${scripts_dir}/set_rcx.rules"
+
+[pdk.routing]
+min_layer = "met1"
+max_layer = "met5"
+clock_min_layer = "met3"
+
+[pdk.io]
+hlayer = "met3"
+vlayer = "met2"
+
+[pdk.power]
+vdd_pin = "VPWR"
+vdd_voltage = "1.80"
+gnd_pin = "VGND"
+power_pins = [
+    "VPWR",
+    "VPB",
+]
+ground_pins = [
+    "VGND",
+    "VNB",
+]
+
+[synth.abc]
+area = 1
+driver_cell = "sky130_fd_sc_hd__buf_1"
+load_in_ff = 5.0
+
+[synth.cells]
+fills = [
+    "sky130_fd_sc_hd__decap_3",
+    "sky130_fd_sc_hd__fill_1",
+    "sky130_fd_sc_hd__fill_2",
+    "sky130_fd_sc_hd__fill_4",
+    "sky130_fd_sc_hd__fill_8",
+]
+dont_use = [
+    "sky130_fd_sc_hd__probe_p_8",
+    "sky130_fd_sc_hd__probec_p_8",
+    "sky130_fd_sc_hd__lpflow_bleeder_1",
+    "sky130_fd_sc_hd__lpflow_clkbufkapwr_1",
+    "sky130_fd_sc_hd__lpflow_clkbufkapwr_16",
+    "sky130_fd_sc_hd__lpflow_clkbufkapwr_2",
+    "sky130_fd_sc_hd__lpflow_clkbufkapwr_4",
+    "sky130_fd_sc_hd__lpflow_clkbufkapwr_8",
+    "sky130_fd_sc_hd__lpflow_clkinvkapwr_1",
+    "sky130_fd_sc_hd__lpflow_clkinvkapwr_16",
+    "sky130_fd_sc_hd__lpflow_clkinvkapwr_2",
+    "sky130_fd_sc_hd__lpflow_clkinvkapwr_4",
+    "sky130_fd_sc_hd__lpflow_clkinvkapwr_8",
+    "sky130_fd_sc_hd__lpflow_decapkapwr_12",
+    "sky130_fd_sc_hd__lpflow_decapkapwr_3",
+    "sky130_fd_sc_hd__lpflow_decapkapwr_4",
+    "sky130_fd_sc_hd__lpflow_decapkapwr_6",
+    "sky130_fd_sc_hd__lpflow_decapkapwr_8",
+    "sky130_fd_sc_hd__lpflow_inputiso0n_1",
+    "sky130_fd_sc_hd__lpflow_inputiso0p_1",
+    "sky130_fd_sc_hd__lpflow_inputiso1n_1",
+    "sky130_fd_sc_hd__lpflow_inputiso1p_1",
+    "sky130_fd_sc_hd__lpflow_inputisolatch_1",
+    "sky130_fd_sc_hd__lpflow_isobufsrc_1",
+    "sky130_fd_sc_hd__lpflow_isobufsrc_16",
+    "sky130_fd_sc_hd__lpflow_isobufsrc_2",
+    "sky130_fd_sc_hd__lpflow_isobufsrc_4",
+    "sky130_fd_sc_hd__lpflow_isobufsrc_8",
+    "sky130_fd_sc_hd__lpflow_isobufsrckapwr_16",
+    "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_1",
+    "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_2",
+    "sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4",
+    "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_4",
+    "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_1",
+    "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_2",
+    "sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_4",
+]
+
+[synth.cells.tiehi]
+name = "sky130_fd_sc_hd__conb_1"
+pin = "HI"
+
+[synth.cells.tielo]
+name = "sky130_fd_sc_hd__conb_1"
+pin = "LO"
+
+[synth.cells.min_buf]
+name = "sky130_fd_sc_hd__buf_4"
+in_pin = "A"
+out_pin = "X"
+
+[synth.cells.tap]
+name = "sky130_fd_sc_hd__tapvpwrvgnd_1"
+distance = "13"
+
+[synth.cells.buffer]
+name = "sky130_fd_sc_hd__buf_2"
+in_pin = "A"
+out_pin = "X"
+
+[synth.cells.endcap]
+name = "sky130_fd_sc_hd__decap_3"
+
+[synth.map]
+latch = "${plugins.techno_sky130.plugin_dir}/verilog/cells_latch.v"
+clkgate = "${plugins.techno_sky130.plugin_dir}/verilog/cells_clkgate.v"
+adder = "${plugins.techno_sky130.plugin_dir}/verilog/cells_adder.v"
+
+[pnr]
+min_routing_layer = "met1"
+max_routing_layer = "met5"
+min_clk_routing_layer = "met3"
+remove_abc_buffers = true
+match_cell_footprint = true
+fastroute_script = "${scripts_dir}/set_fastroute.tcl"
+
+[pnr.placer]
+density = 0.4
+
+[pnr.placer.macro]
+halo = [
+    "40",
+    "40",
+]
+
+[pnr.placer.io]
+hlayer = "met3"
+vlayer = "met2"
+
+[fill]
+config = "${scripts_dir}/set_fill.json"
+
+[tools.klayout]
+layers_file = "${objects_dir}/klayout/sky130hd.lyp"
+tech_file = "${objects_dir}/klayout/sky130hd.lyt"
